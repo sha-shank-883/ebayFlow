@@ -4,21 +4,17 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useAuthStore } from "@/store/useAuthStore";
 import { marketingConfig } from "@/config/marketing";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { useNavigation } from "@/lib/admin/use-site-content";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { isAuthenticated } = useAuthStore();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
-  const { items: navItems, loading: navLoading } = useNavigation("header");
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -30,7 +26,7 @@ export function Navbar() {
     setIsOpen(false);
   }, [pathname]);
 
-  const links = navLoading ? marketingConfig.mainNav : navItems.length > 0 ? navItems : marketingConfig.mainNav;
+  const links = marketingConfig.mainNav;
 
   return (
     <header
@@ -46,14 +42,13 @@ export function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-[0_0_20px_rgba(37,99,235,0.3)] group-hover:scale-105 transition-transform duration-300">
-                <span className="text-white font-black text-sm">EF</span>
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-700 flex items-center justify-center shadow-[0_0_20px_rgba(22,163,74,0.3)] group-hover:scale-105 transition-transform duration-300">
+                <span className="text-white font-black text-sm">H</span>
               </div>
-              <div className="absolute -inset-1 bg-blue-500/20 rounded-xl blur-lg group-hover:bg-blue-500/30 transition-colors" />
+              <div className="absolute -inset-1 bg-green-500/20 rounded-xl blur-lg group-hover:bg-green-500/30 transition-colors" />
             </div>
             <span className="text-2xl font-bold tracking-tight text-foreground">
-              eBay<span className="text-blue-500">Flow</span>
-              <span className="ml-1 text-xs font-medium text-blue-400/80 bg-blue-500/10 px-1.5 py-0.5 rounded border border-blue-500/20">AI</span>
+              HRMS <span className="text-green-600">Pro</span>
             </span>
           </Link>
 
@@ -93,26 +88,11 @@ export function Navbar() {
           {/* CTA Buttons + Toggle */}
           <div className="hidden lg:flex items-center gap-3">
             <ThemeToggle size="sm" />
-            {isAuthenticated ? (
-              <Link href="/dashboard">
-                <Button variant="outline" className="rounded-xl border-border bg-muted/50 text-foreground hover:bg-muted backdrop-blur-sm">
-                  Go to Dashboard
-                </Button>
-              </Link>
-            ) : (
-              <>
-                <Link href="/login">
-                  <span className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer mr-2">
-                    Sign in
-                  </span>
-                </Link>
-                <Link href="/register">
-                  <Button className="rounded-xl bg-blue-600 hover:bg-blue-500 text-white shadow-lg hover:shadow-xl transition-all duration-300 px-6">
-                    Get Started
-                  </Button>
-                </Link>
-              </>
-            )}
+            <a href="https://hrmspro.online/demo">
+              <Button className="rounded-xl bg-green-600 px-6 text-white shadow-lg transition-all duration-300 hover:bg-green-700 hover:shadow-xl">
+                Get a Free Demo
+              </Button>
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -156,16 +136,11 @@ export function Navbar() {
                   <span className="text-sm text-muted-foreground">Theme</span>
                   <ThemeToggle size="sm" />
                 </div>
-                <Link href="/login" onClick={() => setIsOpen(false)}>
-                  <Button variant="outline" className="w-full rounded-xl border-border bg-muted/50 text-foreground py-6">
-                    Sign in
+                <a href="https://hrmspro.online/demo" onClick={() => setIsOpen(false)}>
+                  <Button className="w-full rounded-xl bg-green-600 py-6 text-white shadow-lg hover:bg-green-700">
+                    Get a Free Demo
                   </Button>
-                </Link>
-                <Link href="/register" onClick={() => setIsOpen(false)}>
-                  <Button className="w-full rounded-xl bg-blue-600 hover:bg-blue-500 text-white py-6 shadow-lg">
-                    Get Started Free
-                  </Button>
-                </Link>
+                </a>
               </div>
             </div>
             

@@ -3,20 +3,29 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Toaster } from "sonner";
+import { marketingConfig } from "@/config/marketing";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ebayflow.ai"),
+  metadataBase: new URL(marketingConfig.url),
   title: {
-    default: "eBay Flow AI - AI-Powered eBay Listing Management Platform",
-    template: "%s | eBay Flow AI",
+    default: "HRMS Pro | Enterprise HR & Payroll Platform",
+    template: "%s | HRMS Pro",
   },
-  description: "Streamline your eBay selling business with AI-powered listing optimization, inventory management, order tracking, and analytics. Trusted by 10,000+ UK sellers.",
-  keywords: ["eBay listing tool", "eBay management", "AI listing optimizer", "inventory management", "eBay analytics", "UK eBay seller", "eBay automation", "listing generator"],
-  authors: [{ name: "eBay Flow AI" }],
-  creator: "eBay Flow AI",
-  publisher: "eBay Flow AI",
+  description: marketingConfig.description,
+  keywords: [
+    "HRMS",
+    "HR platform",
+    "payroll management",
+    "attendance and leave management",
+    "performance management",
+    "recruitment",
+    "AI HR Copilot",
+  ],
+  authors: [{ name: "HRMS Pro" }],
+  creator: "HRMS Pro",
+  publisher: "HRMS Pro",
   formatDetection: {
     email: false,
     address: false,
@@ -25,25 +34,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: "https://ebayflow.ai",
-    title: "eBay Flow AI - AI-Powered eBay Listing Management",
-    description: "Streamline your eBay selling business with AI-powered listing optimization, inventory management, order tracking, and analytics.",
-    siteName: "eBay Flow AI",
+    url: marketingConfig.url,
+    title: "HRMS Pro | Enterprise HR & Payroll Platform",
+    description:
+      "Manage core HR, payroll, attendance and leave, performance, and recruitment with HRMS Pro and its AI HR Copilot.",
+    siteName: "HRMS Pro",
     images: [
       {
-        url: "/og-image.png",
+        url: marketingConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "eBay Flow AI - AI-Powered eBay Management Platform",
+        alt: "HRMS Pro dashboard preview with sample data",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "eBay Flow AI - AI-Powered eBay Listing Management",
-    description: "Streamline your eBay selling business with AI-powered listing optimization, inventory management, order tracking, and analytics.",
-    images: ["/og-image.png"],
-    creator: "@ebayflowai",
+    title: "HRMS Pro | Enterprise HR & Payroll Platform",
+    description:
+      "Manage core HR, payroll, attendance and leave, performance, and recruitment with HRMS Pro and its AI HR Copilot.",
+    images: [marketingConfig.ogImage],
   },
   robots: {
     index: true,
@@ -59,31 +69,25 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
       { url: "/favicon.ico", sizes: "any" },
     ],
     shortcut: "/favicon.svg",
     apple: "/apple-touch-icon.png",
-    other: [
-      { rel: "icon", url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
-      { rel: "icon", url: "/icon-512x512.png", sizes: "512x512", type: "image/png" },
-    ],
   },
   manifest: "/site.webmanifest",
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
   alternates: {
-    canonical: "https://ebayflow.ai",
+    canonical: marketingConfig.url,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0f1c" },
-  ],
+  themeColor: "#16a34a",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,

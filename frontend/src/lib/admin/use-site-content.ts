@@ -92,10 +92,10 @@ export function useTestimonials() {
           }));
           setItems(mapped);
         } else {
-          setItems(marketingConfig.testimonials.items.map((t, i) => ({ ...t, order: i })));
+          setItems([]);
         }
       } catch {
-        setItems(marketingConfig.testimonials.items.map((t, i) => ({ ...t, order: i })));
+        setItems([]);
       } finally {
         setLoading(false);
       }
@@ -464,8 +464,8 @@ export function useAboutPageContent() {
           setData(result);
         } else {
           setData({
-            mission: "To democratize enterprise-grade automation for eBay sellers worldwide. We believe that small businesses should have access to the same AI-powered optimization as global retail giants.",
-            vision: "To become the operating system for modern e-commerce. A world where listing, inventory, and fulfillment happen autonomously, letting you focus on strategy and growth.",
+            mission: "Help organizations manage core HR and payroll workflows through one connected platform.",
+            vision: "Bring employee management, payroll, attendance, performance, and recruitment into a unified HR experience.",
             values: marketingConfig.aboutPage.values,
             milestones: marketingConfig.aboutPage.milestones,
             fallback: true,
@@ -473,8 +473,8 @@ export function useAboutPageContent() {
         }
       } catch {
         setData({
-          mission: "To democratize enterprise-grade automation for eBay sellers worldwide. We believe that small businesses should have access to the same AI-powered optimization as global retail giants.",
-          vision: "To become the operating system for modern e-commerce. A world where listing, inventory, and fulfillment happen autonomously, letting you focus on strategy and growth.",
+          mission: "Help organizations manage core HR and payroll workflows through one connected platform.",
+          vision: "Bring employee management, payroll, attendance, performance, and recruitment into a unified HR experience.",
           values: marketingConfig.aboutPage.values,
           milestones: marketingConfig.aboutPage.milestones,
           fallback: true,

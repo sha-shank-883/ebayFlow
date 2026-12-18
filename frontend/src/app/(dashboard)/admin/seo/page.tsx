@@ -124,7 +124,7 @@ export default function SEOPage() {
                   </div>
                   <div className="space-y-2">
                     <Label>Canonical URL</Label>
-                    <Input value={formData.canonicalUrl} onChange={(e) => setFormData({ ...formData, canonicalUrl: e.target.value })} placeholder="https://ebayflow.ai/page" />
+                    <Input value={formData.canonicalUrl} onChange={(e) => setFormData({ ...formData, canonicalUrl: e.target.value })} placeholder="https://hrmspro.online/page" />
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">

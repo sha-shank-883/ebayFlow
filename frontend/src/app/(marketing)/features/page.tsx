@@ -1,173 +1,121 @@
-"use client";
-
+import {
+  BarChart3,
+  CalendarDays,
+  CheckCircle,
+  Clock,
+  FileText,
+  MessageSquare,
+  Sparkles,
+  UserPlus,
+  Users,
+  Wallet,
+} from "lucide-react";
 import { Navbar } from "@/components/marketing/Navbar";
 import { Footer } from "@/components/marketing/Footer";
 import { CTASection } from "@/components/marketing/CTASection";
-import { 
-  Zap, 
-  Brain, 
-  Package, 
-  BarChart3, 
-  TrendingUp, 
-  RefreshCw, 
-  Search, 
-  Layers, 
-  FileText, 
-  Tag, 
-  Image, 
-  Bell, 
-  Download,
-  CheckCircle
-} from "lucide-react";
 import { marketingConfig } from "@/config/marketing";
-import { cn } from "@/lib/utils";
-import { useFeaturePageContent } from "@/lib/admin/use-site-content";
 
-const iconMap: Record<string, any> = {
-  Brain,
-  Package,
+const iconMap = {
+  Users,
+  Wallet,
+  CalendarDays,
+  Sparkles,
   BarChart3,
-  TrendingUp,
-  RefreshCw,
-  Search,
-  Layers,
+  UserPlus,
   FileText,
-  Tag,
-  Image,
-  Bell,
-  Download,
+  Clock,
+  CheckCircle,
+  MessageSquare,
 };
 
 export default function FeaturesPage() {
-  const { data: featureData, loading } = useFeaturePageContent();
-
-  const featurePage = loading ? {
-    sections: marketingConfig.featurePage.sections,
-    comparison: marketingConfig.featurePage.comparison,
-  } : (featureData || {
-    sections: marketingConfig.featurePage.sections,
-    comparison: marketingConfig.featurePage.comparison,
-  });
-
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="pt-20">
-        <section className="py-20 md:py-32 relative overflow-hidden">
-          {/* Background Orbs */}
-          <div className="absolute top-0 right-0 w-full h-[500px] bg-primary/10 blur-[120px] rounded-full" />
-          
-          <div className="container px-4 relative z-10">
-            <div className="text-center max-w-3xl mx-auto mb-24">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold uppercase tracking-wider text-primary mb-6">
-                <Zap className="h-3.5 w-3.5 fill-primary" />
-                Product Capabilities
-              </span>
-              <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-foreground mb-6">
-                Built for <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">
-                  Precision & Scale
-                </span>
-              </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Everything you need to manage, optimize, and scale your eBay business.
-                The only listing management tool built specifically for high-volume eBay marketplaces worldwide.
-              </p>
-            </div>
+        <section className="container px-4 py-16 md:py-24">
+          <div className="mx-auto mb-20 max-w-3xl text-center">
+            <p className="mb-5 text-sm font-bold uppercase tracking-widest text-green-700 dark:text-green-300">
+              HRMS Pro Capabilities
+            </p>
+            <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-6xl">
+              HR and payroll workflows, connected
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              Explore the core modules in HRMS Pro, from employee management and payroll to attendance, performance, and hiring.
+            </p>
+          </div>
 
-            <div className="space-y-32">
-              {featurePage.sections.map((section: any, idx: number) => {
-                const SectionIcon = iconMap[section.icon] || Zap;
-                return (
-                  <div key={section.id} id={section.id} className="relative">
-                    <div className="flex flex-col md:flex-row items-start gap-12 mb-12">
-                      <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-                        <SectionIcon className="h-8 w-8 text-primary" />
-                      </div>
-                      <div>
-                        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{section.title}</h2>
-                        <p className="text-xl text-muted-foreground max-w-2xl">{section.description}</p>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                      {section.features.map((feature: any) => {
-                        const FeatureIcon = iconMap[feature.icon] || CheckCircle;
-                        return (
-                          <div
-                            key={feature.title}
-                            className="group p-8 rounded-3xl border border-border bg-card/50 backdrop-blur-sm hover:bg-card hover:border-primary/20 transition-all duration-300"
-                          >
-                            <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                              <FeatureIcon className="h-6 w-6 text-primary" />
-                            </div>
-                            <h3 className="text-lg font-bold text-foreground mb-3">{feature.title}</h3>
-                            <p className="text-sm text-muted-foreground leading-relaxed">
-                              {feature.description}
-                            </p>
-                          </div>
-                        );
-                      })}
+          <div className="space-y-16">
+            {marketingConfig.featurePage.sections.map((section) => {
+              const SectionIcon = iconMap[section.icon as keyof typeof iconMap] || Sparkles;
+              return (
+                <section key={section.id} id={section.id}>
+                  <div className="mb-8 flex items-start gap-5">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-500/10 text-green-700 dark:text-green-300">
+                      <SectionIcon className="h-7 w-7" />
+                    </span>
+                    <div>
+                      <h2 className="text-2xl font-bold text-foreground md:text-3xl">
+                        {section.title}
+                      </h2>
+                      <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+                        {section.description}
+                      </p>
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                  <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    {section.features.map((feature) => {
+                      const FeatureIcon = iconMap[feature.icon as keyof typeof iconMap] || CheckCircle;
+                      return (
+                        <article key={feature.title} className="rounded-2xl border border-border bg-card/60 p-6">
+                          <FeatureIcon className="mb-4 h-6 w-6 text-green-600" />
+                          <h3 className="font-semibold text-foreground">{feature.title}</h3>
+                          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                            {feature.description}
+                          </p>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
           </div>
-        </section>
 
-        <section className="py-32 relative bg-muted/20">
-          <div className="container px-4">
-            <div className="text-center max-w-3xl mx-auto mb-20">
-              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">
-                Plan Comparison
-              </h2>
-              <p className="text-muted-foreground text-lg">
-                Find the perfect fit for your current volume and growth trajectory.
-              </p>
-            </div>
-            
-            <div className="max-w-5xl mx-auto overflow-hidden rounded-3xl border border-border bg-card/50 backdrop-blur-md">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left">
-                  <thead>
-                    <tr className="border-b border-border bg-muted/50">
-                      {featurePage.comparison.headers.map((header: string, i: number) => (
-                        <th 
-                          key={header} 
-                          className={cn(
-                            "py-6 px-8 text-sm font-bold uppercase tracking-widest",
-                            i === 0 ? "text-foreground" : i === 2 ? "text-primary text-center" : "text-foreground text-center"
-                          )}
-                        >
-                          {header}
-                        </th>
+          <section className="mt-24">
+            <h2 className="mb-3 text-center text-3xl font-bold text-foreground">
+              Published plan features
+            </h2>
+            <p className="mb-10 text-center text-muted-foreground">
+              See the plan comparison on the pricing page.
+            </p>
+            <div className="mx-auto max-w-5xl overflow-x-auto rounded-2xl border border-border">
+              <table className="w-full min-w-[600px] text-left">
+                <thead className="bg-muted/50">
+                  <tr>
+                    {marketingConfig.featurePage.comparison.headers.map((header) => (
+                      <th key={header} className="px-5 py-4 text-sm font-semibold text-foreground">
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {marketingConfig.featurePage.comparison.rows.map((row) => (
+                    <tr key={row[0]}>
+                      {row.map((cell, index) => (
+                        <td key={`${row[0]}-${index}`} className="px-5 py-4 text-sm text-muted-foreground">
+                          {cell}
+                        </td>
                       ))}
                     </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {featurePage.comparison.rows.map((row: string[], i: number) => (
-                      <tr key={i} className="hover:bg-muted/20 transition-colors">
-                        {row.map((cell: string, j: number) => (
-                          <td 
-                            key={j} 
-                            className={cn(
-                              "py-5 px-8",
-                              j === 0 ? "text-foreground/80 font-medium" : j === 2 ? "text-center text-primary font-bold" : "text-center text-muted-foreground"
-                            )}
-                          >
-                            {cell}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          </div>
+          </section>
         </section>
-
         <CTASection />
       </main>
       <Footer />

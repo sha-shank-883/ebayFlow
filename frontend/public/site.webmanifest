@@ -1,22 +1,12 @@
 {
-  "name": "eBay Flow AI",
-  "short_name": "eBay Flow",
-  "description": "AI-Powered eBay Listing Management Platform",
+  "name": "HRMS Pro",
+  "short_name": "HRMS Pro",
+  "description": "Enterprise HR and payroll platform",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#2563eb",
+  "theme_color": "#16a34a",
   "icons": [
-    {
-      "src": "/favicon-16x16.png",
-      "sizes": "16x16",
-      "type": "image/png"
-    },
-    {
-      "src": "/favicon-32x32.png",
-      "sizes": "32x32",
-      "type": "image/png"
-    },
     {
       "src": "/icon-192x192.png",
       "sizes": "192x192",
