@@ -8,6 +8,7 @@ export function middleware(request: NextRequest) {
     "/blog",
     "/changelog",
     "/contact",
+    "/domain-for-sale",
     "/faq",
     "/features",
     "/integrations",

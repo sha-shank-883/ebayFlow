@@ -46,7 +46,7 @@ const plans = [
 export const marketingConfig = {
   name: "HRMS Pro",
   description:
-    "An enterprise multi-tenant HR and payroll platform for core HR, payroll, attendance and leave, performance, recruitment, and AI-assisted HR workflows.",
+    "An enterprise multi-tenant HR and payroll platform with AI-powered workforce insights, smart HR workflow automation, and a conversational HR assistant, alongside core HR, attendance, leave, performance, and recruitment tools.",
   url: "https://ebayflow.com",
   ogImage: "https://hrmspro.online/mockups/dashboard.png",
   links: {
@@ -54,13 +54,14 @@ export const marketingConfig = {
     github: "",
   },
   contact: {
-    email: "hello@hrmspro.online",
-    phone: "",
+    email: "info@hrmspro.online",
+    phone: "+918881781203",
+    responseTime: "Within 24 business hours",
     address: {
-      line1: "",
-      city: "",
+      line1: "Sector 4",
+      city: "Noida",
       postcode: "",
-      country: "",
+      country: "India",
     },
   },
   mainNav: [
@@ -69,13 +70,14 @@ export const marketingConfig = {
     { title: "Integrations", href: "/integrations" },
     { title: "About", href: "/about" },
     { title: "Blog", href: "/blog" },
+    { title: "Domain for Sale", href: "/domain-for-sale" },
   ],
   hero: {
     badge: "HRMS Pro · HR and Payroll",
     title: "The AI-powered HR platform for",
     titleAccent: "growing businesses",
     description:
-      "Bring core HR, payroll, attendance and leave, performance management, and recruitment together, with an AI HR Copilot to assist your team.",
+      "Bring core HR, payroll, attendance and leave, performance, and recruitment together. Use AI-assisted workforce insights and workflow automation to support your HR team.",
     cta: "Get a Free Demo",
     secondaryCta: "Explore Features",
   },
@@ -101,7 +103,7 @@ export const marketingConfig = {
     {
       title: "AI HR Copilot",
       description:
-        "Give HR teams an AI assistant for workforce questions and routine HR workflows.",
+        "Ask workforce questions, explore predictive insights, and get help with recurring HR workflows through the HRMS Pro AI Assistant.",
       icon: "Sparkles",
     },
     {
@@ -137,6 +139,39 @@ export const marketingConfig = {
           "HRMS Pro is an enterprise multi-tenant platform for managing HR and payroll workflows.",
       },
     },
+  },
+  aiSection: {
+    badge: "HRMS Pro AI",
+    title: "Intelligence that helps HR teams",
+    titleAccent: "move forward",
+    description:
+      "Explore AI-assisted insights, routine workflow automation, compliance guidance, and conversational access to workforce information.",
+    capabilities: [
+      {
+        title: "Predictive workforce insights",
+        description:
+          "Surface patterns related to attrition risk, skills gaps, and hiring demand so teams can investigate trends and plan ahead.",
+        icon: "BarChart3",
+      },
+      {
+        title: "Smart workflow automation",
+        description:
+          "Assist recurring tasks such as leave approvals, offer letters, and onboarding checklists with intelligent workflows.",
+        icon: "CalendarDays",
+      },
+      {
+        title: "Global compliance guidance",
+        description:
+          "Get AI-assisted guidance for multi-country compliance, payroll regulations, and localized benefits.",
+        icon: "CheckCircle",
+      },
+      {
+        title: "Conversational HR assistance",
+        description:
+          "Ask workforce questions and request HR summaries through the HRMS Pro AI Assistant.",
+        icon: "MessageSquare",
+      },
+    ],
   },
   howItWorks: {
     badge: "Product walkthrough",
@@ -252,19 +287,31 @@ export const marketingConfig = {
         icon: "Sparkles",
         title: "AI HR Copilot",
         description:
-          "Use AI assistance for HR questions, workforce insights, and routine workflows.",
+          "Use AI assistance for predictive workforce insights, recurring HR workflows, compliance guidance, and conversational access to workforce information.",
         features: [
           {
-            icon: "MessageSquare",
-            title: "HR assistance",
+            icon: "BarChart3",
+            title: "Predictive workforce insights",
             description:
-              "Give HR teams a conversational way to explore workforce questions.",
+              "Surface patterns in attrition risk, skills gaps, and hiring demand for HR teams to review.",
           },
           {
             icon: "Sparkles",
-            title: "Workflow support",
+            title: "Smart HR workflow automation",
             description:
-              "Assist with common HR tasks and information requests.",
+              "Assist with recurring tasks such as leave approvals, offer letters, and onboarding checklists.",
+          },
+          {
+            icon: "CheckCircle",
+            title: "Compliance guidance",
+            description:
+              "Get AI-assisted guidance for multi-country compliance, payroll regulations, and localized benefits.",
+          },
+          {
+            icon: "MessageSquare",
+            title: "Conversational HR assistance",
+            description:
+              "Ask workforce questions and request HR summaries through the HRMS Pro AI Assistant.",
           },
         ],
       },
@@ -429,6 +476,10 @@ export const marketingConfig = {
             a: "The platform covers employee management, payroll and payslips, attendance, leave and shifts, performance reviews, recruitment, and AI-assisted HR workflows.",
           },
           {
+            q: "What can the HRMS Pro AI Assistant help with?",
+            a: "The HRMS Pro website describes predictive workforce insights for attrition risks, skills gaps, and hiring demand; workflow assistance for recurring HR tasks; and guidance related to compliance, payroll regulations, and localized benefits.",
+          },
+          {
             q: "What integrations are listed?",
             a: "The HRMS Pro website lists REST APIs, webhooks, CSV and Excel data exchange, SMTP email, biometric device APIs, Google Analytics 4, and Google Tag Manager.",
           },
@@ -470,14 +521,15 @@ export const marketingConfig = {
     info: {
       title: "Contact Information",
       hours: {
-        title: "Contact",
-        detail: "Email the HRMS Pro team.",
-        weekend: "",
+        title: "Response Time",
+        detail: "Within 24 business hours",
+        weekend: "Contact the HRMS Pro team by email or phone.",
       },
       immediate: {
         title: "Request a Demo",
-        description: "Visit the HRMS Pro website to request a product demo.",
-        linkText: "Visit HRMS Pro",
+        description:
+          "See HRMS Pro in action with a personalized product walkthrough.",
+        linkText: "Book your free demo",
       },
     },
   },
@@ -541,7 +593,7 @@ export const marketingConfig = {
   },
   footer: {
     description:
-      "An enterprise multi-tenant HR and payroll platform for growing businesses.",
+      "An enterprise HR and payroll platform with AI-assisted insights and automation for growing teams.",
     copyright: "© 2026 HRMS Pro. All rights reserved.",
     status: "",
     globalOps: "",
@@ -559,6 +611,7 @@ export const marketingConfig = {
       company: [
         { label: "About", href: "/about" },
         { label: "Contact", href: "/contact" },
+        { label: "Domain for Sale", href: "/domain-for-sale" },
       ],
       compliance: [
         { label: "Privacy Policy", href: "/privacy" },
@@ -566,4 +619,30 @@ export const marketingConfig = {
       ],
     },
   },
+  blogPosts: [
+    {
+      category: "Payroll",
+      date: "May 22, 2026",
+      title: "Payroll automation and accuracy",
+      excerpt:
+        "Explore how automated tax calculations, deductions, and payment workflows can support more consistent payroll operations.",
+      href: "https://hrmspro.online/blog/automating-payroll-2026",
+    },
+    {
+      category: "Employee Experience",
+      date: "May 18, 2026",
+      title: "A practical guide to modern employee onboarding",
+      excerpt:
+        "Ideas for creating structured onboarding journeys and a consistent employee experience from day one.",
+      href: "https://hrmspro.online/blog/modern-employee-onboarding-2026",
+    },
+    {
+      category: "Workforce Technology",
+      date: "May 14, 2026",
+      title: "Attendance with geofencing and biometrics",
+      excerpt:
+        "Learn about location-aware and biometric attendance options for distributed and on-site teams.",
+      href: "https://hrmspro.online/blog/geo-fencing-attendance-2026",
+    },
+  ],
 };

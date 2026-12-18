@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { marketingConfig } from "@/config/marketing";
 
 const groupLabels: Record<string, string> = {
@@ -11,6 +11,14 @@ const groupLabels: Record<string, string> = {
 
 export function Footer() {
   const groups = marketingConfig.footer.links;
+  const address = [
+    marketingConfig.contact.address.line1,
+    marketingConfig.contact.address.city,
+    marketingConfig.contact.address.postcode,
+    marketingConfig.contact.address.country,
+  ]
+    .filter(Boolean)
+    .join(", ");
 
   return (
     <footer className="relative overflow-hidden border-t border-border bg-background">
@@ -28,13 +36,26 @@ export function Footer() {
             <p className="mb-6 max-w-xs text-sm leading-relaxed text-muted-foreground">
               {marketingConfig.footer.description}
             </p>
-            <a
-              href={`mailto:${marketingConfig.contact.email}`}
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-green-700 dark:hover:text-green-300"
-            >
-              <Mail className="h-4 w-4" />
-              {marketingConfig.contact.email}
-            </a>
+            <div className="space-y-3">
+              <a
+                href={`mailto:${marketingConfig.contact.email}`}
+                className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-green-700 dark:hover:text-green-300"
+              >
+                <Mail className="h-4 w-4 shrink-0" />
+                {marketingConfig.contact.email}
+              </a>
+              <a
+                href={`tel:${marketingConfig.contact.phone}`}
+                className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-green-700 dark:hover:text-green-300"
+              >
+                <Phone className="h-4 w-4 shrink-0" />
+                {marketingConfig.contact.phone}
+              </a>
+              <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                <MapPin className="h-4 w-4 shrink-0" />
+                {address}
+              </p>
+            </div>
           </div>
 
           {Object.entries(groups).map(([group, links]) => (
@@ -60,12 +81,12 @@ export function Footer() {
 
         <div className="mb-8 rounded-xl border border-border bg-muted/20 px-5 py-4 text-sm text-muted-foreground">
           Interested in acquiring <span className="font-semibold text-foreground">ebayflow.com</span>?{" "}
-          <a
-            href={`mailto:${marketingConfig.contact.email}?subject=Domain%20inquiry`}
+          <Link
+            href="/domain-for-sale"
             className="font-semibold text-green-700 underline-offset-4 hover:underline dark:text-green-300"
           >
-            Contact us about the domain
-          </a>
+            View domain information
+          </Link>
         </div>
 
         <div className="border-t border-border pt-6 text-center text-xs font-medium text-muted-foreground">

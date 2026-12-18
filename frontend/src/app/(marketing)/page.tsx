@@ -2,6 +2,8 @@ import { Navbar } from "@/components/marketing/Navbar";
 import { Hero } from "@/components/marketing/Hero";
 import { Logos } from "@/components/marketing/Logos";
 import { Features } from "@/components/marketing/Features";
+import { AIOverview } from "@/components/marketing/AIOverview";
+import { BlogHighlights } from "@/components/marketing/BlogHighlights";
 import { PricingCards } from "@/components/marketing/PricingCards";
 import { CTASection } from "@/components/marketing/CTASection";
 import { AuditSection } from "@/components/marketing/AuditSection";
@@ -25,6 +27,8 @@ export default function HomePage() {
         <Hero />
         <Logos />
         <Features />
+        <AIOverview />
+        <BlogHighlights />
         <PricingCards />
         <CTASection />
         <AuditSection />

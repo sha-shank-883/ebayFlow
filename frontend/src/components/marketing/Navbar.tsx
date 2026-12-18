@@ -59,7 +59,7 @@ export function Navbar() {
                 key={link.title || link.label}
                 href={link.href || link.url}
                 className={cn(
-                  "relative px-5 py-2 text-sm font-medium transition-all duration-300 rounded-xl",
+                  "relative px-3 py-2 text-sm font-medium transition-all duration-300 rounded-xl",
                   pathname === (link.href || link.url)
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground"

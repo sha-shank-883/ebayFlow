@@ -173,7 +173,14 @@ export function useSettings() {
             siteName: marketingConfig.name,
             contactEmail: marketingConfig.contact.email,
             contactPhone: marketingConfig.contact.phone,
-            contactAddress: `${marketingConfig.contact.address.line1}, ${marketingConfig.contact.address.city}, ${marketingConfig.contact.address.postcode}, ${marketingConfig.contact.address.country}`,
+            contactAddress: [
+              marketingConfig.contact.address.line1,
+              marketingConfig.contact.address.city,
+              marketingConfig.contact.address.postcode,
+              marketingConfig.contact.address.country,
+            ]
+              .filter(Boolean)
+              .join(', '),
             socialLinks: marketingConfig.links,
             description: marketingConfig.footer.description,
             copyright: marketingConfig.footer.copyright,
@@ -184,7 +191,14 @@ export function useSettings() {
           siteName: marketingConfig.name,
           contactEmail: marketingConfig.contact.email,
           contactPhone: marketingConfig.contact.phone,
-          contactAddress: `${marketingConfig.contact.address.line1}, ${marketingConfig.contact.address.city}, ${marketingConfig.contact.address.postcode}, ${marketingConfig.contact.address.country}`,
+          contactAddress: [
+            marketingConfig.contact.address.line1,
+            marketingConfig.contact.address.city,
+            marketingConfig.contact.address.postcode,
+            marketingConfig.contact.address.country,
+          ]
+            .filter(Boolean)
+            .join(', '),
           socialLinks: marketingConfig.links,
           description: marketingConfig.footer.description,
           copyright: marketingConfig.footer.copyright,
