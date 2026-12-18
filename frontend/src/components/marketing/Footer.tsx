@@ -44,13 +44,15 @@ export function Footer() {
                 <Mail className="h-4 w-4 shrink-0" />
                 {marketingConfig.contact.email}
               </a>
-              <a
-                href={`tel:${marketingConfig.contact.phone}`}
-                className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-green-700 dark:hover:text-green-300"
-              >
-                <Phone className="h-4 w-4 shrink-0" />
-                {marketingConfig.contact.phone}
-              </a>
+              {marketingConfig.contact.phone && (
+                <a
+                  href={`tel:${marketingConfig.contact.phone}`}
+                  className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-green-700 dark:hover:text-green-300"
+                >
+                  <Phone className="h-4 w-4 shrink-0" />
+                  {marketingConfig.contact.phone}
+                </a>
+              )}
               <p className="flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4 shrink-0" />
                 {address}

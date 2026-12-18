@@ -72,7 +72,9 @@ export function OrganizationJsonLd() {
         url: marketingConfig.url,
         logo: "https://hrmspro.online/favicon.svg",
         email: marketingConfig.contact.email,
-        telephone: marketingConfig.contact.phone,
+        ...(marketingConfig.contact.phone
+          ? { telephone: marketingConfig.contact.phone }
+          : {}),
         address: {
           "@type": "PostalAddress",
           streetAddress: marketingConfig.contact.address.line1,

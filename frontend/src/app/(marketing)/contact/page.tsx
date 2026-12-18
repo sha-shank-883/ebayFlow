@@ -7,7 +7,7 @@ import { marketingConfig } from "@/config/marketing";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact HRMS Pro by email or phone, or visit the team in Sector 4, Noida.",
+    "Contact HRMS Pro by email or visit the team in Sector 4, Noida.",
 };
 
 export default function ContactPage() {
@@ -27,12 +27,16 @@ export default function ContactPage() {
       href: `mailto:${marketingConfig.contact.email}`,
       icon: Mail,
     },
-    {
-      label: "Call Us",
-      value: marketingConfig.contact.phone,
-      href: `tel:${marketingConfig.contact.phone}`,
-      icon: Phone,
-    },
+    ...(marketingConfig.contact.phone
+      ? [
+          {
+            label: "Call Us",
+            value: marketingConfig.contact.phone,
+            href: `tel:${marketingConfig.contact.phone}`,
+            icon: Phone,
+          },
+        ]
+      : []),
     {
       label: "Office Location",
       value: address,

@@ -55,7 +55,7 @@ export const marketingConfig = {
   },
   contact: {
     email: "info@hrmspro.online",
-    phone: "+918881781203",
+    phone: "",
     responseTime: "Within 24 business hours",
     address: {
       line1: "Sector 4",
