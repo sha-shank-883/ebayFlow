@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
-import { Mail } from "lucide-react";
 import { Navbar } from "@/components/marketing/Navbar";
 import { Footer } from "@/components/marketing/Footer";
+import { DomainInquiryForm } from "@/components/marketing/DomainInquiryForm";
 import { marketingConfig } from "@/config/marketing";
 
 export const metadata: Metadata = {
   title: "Domain for Sale",
-  description:
-    "Interested in acquiring ebayflow.com? Contact HRMS Pro to discuss a purchase.",
+  description: "Interested in acquiring ebayflow.com? Send a purchase inquiry.",
 };
 
 export default function DomainForSalePage() {
-  const subject = encodeURIComponent("Domain purchase inquiry: ebayflow.com");
-
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -31,15 +28,15 @@ export default function DomainForSalePage() {
             The domain is available for acquisition. Contact us to discuss
             purchase details.
           </p>
-          <a
-            href={`mailto:${marketingConfig.contact.email}?subject=${subject}`}
-            className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-green-700"
-          >
-            <Mail className="h-5 w-5" />
-            Make a purchase inquiry
-          </a>
-          <p className="mt-4 text-sm text-muted-foreground">
-            {marketingConfig.contact.email}
+          <DomainInquiryForm />
+          <p className="mt-5 text-sm text-muted-foreground">
+            Prefer email?{" "}
+            <a
+              href={`mailto:${marketingConfig.contact.email}?subject=Domain%20purchase%20inquiry`}
+              className="font-semibold text-green-700 underline-offset-4 hover:underline dark:text-green-300"
+            >
+              {marketingConfig.contact.email}
+            </a>
           </p>
         </section>
       </main>

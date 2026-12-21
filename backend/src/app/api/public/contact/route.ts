@@ -4,6 +4,18 @@ import { withRateLimit } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
+const htmlEscapeMap: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => htmlEscapeMap[character]);
+}
+
 async function handler(request: Request) {
   if (request.method !== 'POST') {
     return NextResponse.json({ message: 'Method not allowed' }, { status: 405 });
@@ -11,7 +23,7 @@ async function handler(request: Request) {
 
   try {
     const body = await request.json();
-    const { name, email, company, subject, message } = body;
+    const { name, email, company, subject, message, website } = body;
 
     if (!name || !email || !message) {
       return NextResponse.json(
@@ -19,6 +31,40 @@ async function handler(request: Request) {
         { status: 400 }
       );
     }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(String(email))) {
+      return NextResponse.json(
+        { message: 'Please provide a valid email address.' },
+        { status: 400 }
+      );
+    }
+
+    if (typeof website === 'string' && website.trim()) {
+      return NextResponse.json(
+        { message: 'Unable to accept this inquiry.' },
+        { status: 400 }
+      );
+    }
+
+    if (
+      String(name).length > 100 ||
+      String(email).length > 254 ||
+      String(company || '').length > 150 ||
+      String(subject || '').length > 200 ||
+      String(message).length > 3000
+    ) {
+      return NextResponse.json(
+        { message: 'Please shorten the inquiry and try again.' },
+        { status: 400 }
+      );
+    }
+
+    const safeName = escapeHtml(String(name));
+    const safeEmail = escapeHtml(String(email));
+    const safeCompany = escapeHtml(String(company || ''));
+    const safeSubject = escapeHtml(String(subject || ''));
+    const safeMessage = escapeHtml(String(message));
 
     const recipient = process.env.CONTACT_RECEIVER_EMAIL || process.env.SMTP_USER;
 
@@ -35,12 +81,12 @@ async function handler(request: Request) {
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
           <tr>
             <td style="padding: 8px 0; color: #64748b; width: 100px;"><strong>From:</strong></td>
-            <td style="padding: 8px 0; color: #0f172a;">${name} (${email})</td>
+            <td style="padding: 8px 0; color: #0f172a;">${safeName} (${safeEmail})</td>
           </tr>
-          ${company ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Company:</strong></td><td style="padding: 8px 0; color: #0f172a;">${company}</td></tr>` : ''}
-          ${subject ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Subject:</strong></td><td style="padding: 8px 0; color: #0f172a;">${subject}</td></tr>` : ''}
+          ${safeCompany ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Company:</strong></td><td style="padding: 8px 0; color: #0f172a;">${safeCompany}</td></tr>` : ''}
+          ${safeSubject ? `<tr><td style="padding: 8px 0; color: #64748b;"><strong>Subject:</strong></td><td style="padding: 8px 0; color: #0f172a;">${safeSubject}</td></tr>` : ''}
         </table>
-        <div style="padding: 16px; background-color: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0; color: #334155; line-height: 1.6; white-space: pre-wrap;">${message}</div>
+        <div style="padding: 16px; background-color: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0; color: #334155; line-height: 1.6; white-space: pre-wrap;">${safeMessage}</div>
       </div>
     `;
 
@@ -62,5 +108,8 @@ async function handler(request: Request) {
   }
 }
 
-export const POST = withRateLimit(handler, { windowMs: 60000, max: 10 });
+export const POST = withRateLimit(handler, {
+  windowMs: 24 * 60 * 60 * 1000,
+  max: 1,
+});
 

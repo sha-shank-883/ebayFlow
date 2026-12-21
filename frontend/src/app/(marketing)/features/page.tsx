@@ -33,7 +33,7 @@ export default function FeaturesPage() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="pt-20">
-        <section className="container px-4 py-16 md:py-24">
+        <section className="container max-w-7xl px-4 py-16 md:py-24">
           <div className="mx-auto mb-20 max-w-3xl text-center">
             <p className="mb-5 text-sm font-bold uppercase tracking-widest text-green-700 dark:text-green-300">
               HRMS Pro Capabilities
@@ -51,7 +51,7 @@ export default function FeaturesPage() {
               const SectionIcon = iconMap[section.icon as keyof typeof iconMap] || Sparkles;
               return (
                 <section key={section.id} id={section.id}>
-                  <div className="mb-8 flex items-start gap-5">
+                  <div className="mb-8 flex items-start gap-4 md:gap-5">
                     <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-500/10 text-green-700 dark:text-green-300">
                       <SectionIcon className="h-7 w-7" />
                     </span>
@@ -68,7 +68,7 @@ export default function FeaturesPage() {
                     {section.features.map((feature) => {
                       const FeatureIcon = iconMap[feature.icon as keyof typeof iconMap] || CheckCircle;
                       return (
-                        <article key={feature.title} className="rounded-2xl border border-border bg-card/60 p-6">
+                        <article key={feature.title} className="h-full rounded-2xl border border-border bg-card/60 p-6 transition-colors hover:border-green-500/40">
                           <FeatureIcon className="mb-4 h-6 w-6 text-green-600" />
                           <h3 className="font-semibold text-foreground">{feature.title}</h3>
                           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

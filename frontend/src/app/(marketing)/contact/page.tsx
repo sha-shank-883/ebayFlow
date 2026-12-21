@@ -3,6 +3,7 @@ import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { Navbar } from "@/components/marketing/Navbar";
 import { Footer } from "@/components/marketing/Footer";
 import { marketingConfig } from "@/config/marketing";
+import { LeadForm } from "@/components/marketing/LeadForm";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -99,19 +100,8 @@ export default function ContactPage() {
               );
             })}
           </div>
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <a
-              href="https://hrmspro.online/contact"
-              className="rounded-xl bg-green-600 px-6 py-3 font-semibold text-white hover:bg-green-700"
-            >
-              Send us a message
-            </a>
-            <a
-              href="https://hrmspro.online/demo"
-              className="rounded-xl border border-border px-6 py-3 font-semibold text-foreground hover:bg-muted"
-            >
-              Request a demo
-            </a>
+          <div className="mt-12 text-left">
+            <LeadForm />
           </div>
         </section>
       </main>
