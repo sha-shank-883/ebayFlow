@@ -56,6 +56,51 @@ export async function sendEmail({
   replyTo?: string;
   sender?: string;
 }) {
+  const brevoApiKey =
+    process.env.BREVO_API_KEY ||
+    (process.env.SMTP_HOST?.includes('brevo') ? process.env.SMTP_PASS : '') ||
+    '';
+
+  if (brevoApiKey) {
+    const senderAddress =
+      process.env.SMTP_FROM ||
+      process.env.SMTP_USER ||
+      'shashanksinghal883@gmail.com';
+    const senderName = senderAddress.includes('<')
+      ? senderAddress.split('<')[0].trim()
+      : 'HRMS Pro';
+    const senderEmail = senderAddress.includes('<')
+      ? senderAddress.match(/<([^>]+)>/)?.[1] || senderAddress
+      : senderAddress;
+
+    try {
+      const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: {
+          'api-key': brevoApiKey,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          sender: { name: senderName, email: senderEmail },
+          to: [{ email: to }],
+          replyTo: replyTo ? { email: replyTo } : undefined,
+          subject,
+          htmlContent: html,
+          textContent: text,
+        }),
+      });
+
+      if (!response.ok) {
+        const responseBody = await response.text();
+        throw new Error(`Brevo API failed: ${response.status} ${responseBody}`);
+      }
+
+      return response.json();
+    } catch (brevoError) {
+      console.error('[Brevo API Error]', brevoError);
+    }
+  }
+
   const resendApiKey = process.env.RESEND_API_KEY;
   let resendError: unknown;
 

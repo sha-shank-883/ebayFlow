@@ -91,13 +91,8 @@ async function handler(request: Request) {
     });
   } catch (error) {
     console.error("[Domain Inquiry Error]", error);
-    const details =
-      error instanceof Error ? error.message : "Unknown mail delivery error";
     return NextResponse.json(
-      {
-        message: "We couldn't send your inquiry. Please try again later.",
-        details,
-      },
+      { message: "We couldn't send your inquiry. Please try again later." },
       { status: 500 }
     );
   }
