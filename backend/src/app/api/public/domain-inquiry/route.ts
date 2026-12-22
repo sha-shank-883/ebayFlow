@@ -22,6 +22,30 @@ const htmlEscapeMap: Record<string, string> = {
   "'": "&#39;",
 };
 
+async function ensureInquiryTable() {
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS "Inquiry" (
+      "id" TEXT NOT NULL,
+      "type" TEXT NOT NULL DEFAULT 'DOMAIN',
+      "name" TEXT NOT NULL,
+      "email" TEXT NOT NULL,
+      "company" TEXT,
+      "subject" TEXT,
+      "message" TEXT NOT NULL,
+      "ipAddress" TEXT,
+      "emailSent" BOOLEAN NOT NULL DEFAULT false,
+      "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      CONSTRAINT "Inquiry_pkey" PRIMARY KEY ("id")
+    )
+  `);
+  await prisma.$executeRawUnsafe(
+    'CREATE INDEX IF NOT EXISTS "Inquiry_type_createdAt_idx" ON "Inquiry"("type", "createdAt" DESC)'
+  );
+  await prisma.$executeRawUnsafe(
+    'CREATE INDEX IF NOT EXISTS "Inquiry_email_idx" ON "Inquiry"("email")'
+  );
+}
+
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => htmlEscapeMap[character]);
 }
@@ -66,6 +90,7 @@ async function handler(request: Request) {
 
   let inquiryId: string | null = null;
   try {
+    await ensureInquiryTable();
     const forwardedFor = request.headers.get("x-forwarded-for");
     const ipAddress =
       forwardedFor?.split(",")[0]?.trim() ||
@@ -85,13 +110,8 @@ async function handler(request: Request) {
     inquiryId = inquiry.id;
   } catch (error) {
     console.error("[Domain Inquiry Storage Error]", error);
-    const details =
-      error instanceof Error ? error.message : "Unknown database error";
     return NextResponse.json(
-      {
-        message: "We couldn't save your inquiry. Please try again later.",
-        details,
-      },
+      { message: "We couldn't save your inquiry. Please try again later." },
       { status: 500 }
     );
   }

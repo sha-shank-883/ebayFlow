@@ -17,6 +17,30 @@ function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => htmlEscapeMap[character]);
 }
 
+async function ensureInquiryTable() {
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS "Inquiry" (
+      "id" TEXT NOT NULL,
+      "type" TEXT NOT NULL DEFAULT 'CONTACT',
+      "name" TEXT NOT NULL,
+      "email" TEXT NOT NULL,
+      "company" TEXT,
+      "subject" TEXT,
+      "message" TEXT NOT NULL,
+      "ipAddress" TEXT,
+      "emailSent" BOOLEAN NOT NULL DEFAULT false,
+      "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      CONSTRAINT "Inquiry_pkey" PRIMARY KEY ("id")
+    )
+  `);
+  await prisma.$executeRawUnsafe(
+    'CREATE INDEX IF NOT EXISTS "Inquiry_type_createdAt_idx" ON "Inquiry"("type", "createdAt" DESC)'
+  );
+  await prisma.$executeRawUnsafe(
+    'CREATE INDEX IF NOT EXISTS "Inquiry_email_idx" ON "Inquiry"("email")'
+  );
+}
+
 async function handler(request: Request) {
   if (request.method !== 'POST') {
     return NextResponse.json({ message: 'Method not allowed' }, { status: 405 });
@@ -69,6 +93,7 @@ async function handler(request: Request) {
 
     let inquiryId: string | null = null;
     try {
+      await ensureInquiryTable();
       const forwardedFor = request.headers.get("x-forwarded-for");
       const ipAddress =
         forwardedFor?.split(",")[0]?.trim() ||
