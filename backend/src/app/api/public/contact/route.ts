@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { sendEmail } from '@/lib/mail';
 import { withRateLimit } from '@/lib/rate-limit';
+import { prisma } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
 
@@ -66,6 +67,33 @@ async function handler(request: Request) {
     const safeSubject = escapeHtml(String(subject || ''));
     const safeMessage = escapeHtml(String(message));
 
+    let inquiryId: string | null = null;
+    try {
+      const forwardedFor = request.headers.get("x-forwarded-for");
+      const ipAddress =
+        forwardedFor?.split(",")[0]?.trim() ||
+        request.headers.get("x-real-ip")?.trim() ||
+        null;
+      const inquiry = await prisma.inquiry.create({
+        data: {
+          type: "CONTACT",
+          name: String(name),
+          email: String(email),
+          company: company ? String(company) : null,
+          subject: subject ? String(subject) : null,
+          message: String(message),
+          ipAddress,
+        },
+      });
+      inquiryId = inquiry.id;
+    } catch (error) {
+      console.error("[Contact Inquiry Storage Error]", error);
+      return NextResponse.json(
+        { message: "We couldn't save your inquiry. Please try again later." },
+        { status: 500 }
+      );
+    }
+
     const recipient =
       process.env.CONTACT_RECEIVER_EMAIL ||
       process.env.SMTP_USER ||
@@ -93,13 +121,21 @@ async function handler(request: Request) {
       </div>
     `;
 
-    await sendEmail({
-      to: recipient,
-      subject: `[Contact Form] ${subject || 'New Message from ' + name}`,
-      html: emailHtml,
-      text: `From: ${name} (${email})\nCompany: ${company || 'N/A'}\nSubject: ${subject || 'N/A'}\n\nMessage:\n${message}`,
-      replyTo: email,
-    });
+    try {
+      await sendEmail({
+        to: recipient,
+        subject: `[Contact Form] ${subject || 'New Message from ' + name}`,
+        html: emailHtml,
+        text: `From: ${name} (${email})\nCompany: ${company || 'N/A'}\nSubject: ${subject || 'N/A'}\n\nMessage:\n${message}`,
+        replyTo: email,
+      });
+      await prisma.inquiry.update({
+        where: { id: inquiryId! },
+        data: { emailSent: true },
+      });
+    } catch (error) {
+      console.error("[Contact Email Error]", error);
+    }
 
     return NextResponse.json({ success: true, message: 'Message sent successfully!' });
   } catch (error: any) {

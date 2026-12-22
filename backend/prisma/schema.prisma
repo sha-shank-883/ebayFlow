@@ -820,6 +820,22 @@ model ContentVersion {
   @@index([createdAt])
 }
 
+model Inquiry {
+  id        String   @id @default(cuid())
+  type      String   @default("DOMAIN")
+  name      String
+  email     String
+  company   String?
+  subject   String?
+  message   String
+  ipAddress String?
+  emailSent Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt(sort: Desc)])
+  @@index([email])
+}
+
 model ThemeDesign {
   id          String   @id @default(cuid())
   name        String   @default("default")

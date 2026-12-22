@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { sendEmail } from "@/lib/mail";
 import { withRateLimit } from "@/lib/rate-limit";
+import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -63,6 +64,33 @@ async function handler(request: Request) {
   const safeCompany = escapeHtml(company);
   const safeMessage = escapeHtml(message);
 
+  let inquiryId: string | null = null;
+  try {
+    const forwardedFor = request.headers.get("x-forwarded-for");
+    const ipAddress =
+      forwardedFor?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip")?.trim() ||
+      null;
+    const inquiry = await prisma.inquiry.create({
+      data: {
+        type: "DOMAIN",
+        name,
+        email,
+        company: company || null,
+        subject: "Domain purchase inquiry for ebayflow.com",
+        message,
+        ipAddress,
+      },
+    });
+    inquiryId = inquiry.id;
+  } catch (error) {
+    console.error("[Domain Inquiry Storage Error]", error);
+    return NextResponse.json(
+      { message: "We couldn't save your inquiry. Please try again later." },
+      { status: 500 }
+    );
+  }
+
   try {
     await sendEmail({
       to: recipient,
@@ -89,12 +117,12 @@ async function handler(request: Request) {
         </div>
       `,
     });
+    await prisma.inquiry.update({
+      where: { id: inquiryId! },
+      data: { emailSent: true },
+    });
   } catch (error) {
     console.error("[Domain Inquiry Error]", error);
-    return NextResponse.json(
-      { message: "We couldn't send your inquiry. Please try again later." },
-      { status: 500 }
-    );
   }
 
   return NextResponse.json({
