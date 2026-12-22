@@ -85,8 +85,13 @@ async function handler(request: Request) {
     inquiryId = inquiry.id;
   } catch (error) {
     console.error("[Domain Inquiry Storage Error]", error);
+    const details =
+      error instanceof Error ? error.message : "Unknown database error";
     return NextResponse.json(
-      { message: "We couldn't save your inquiry. Please try again later." },
+      {
+        message: "We couldn't save your inquiry. Please try again later.",
+        details,
+      },
       { status: 500 }
     );
   }
