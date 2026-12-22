@@ -104,6 +104,6 @@ async function handler(request: Request) {
 }
 
 export const POST = withRateLimit(handler, {
-  windowMs: 24 * 60 * 60 * 1000,
-  max: 1,
+  windowMs: 15 * 60 * 1000,
+  max: 10,
 });

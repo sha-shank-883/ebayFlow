@@ -57,34 +57,47 @@ export async function sendEmail({
   sender?: string;
 }) {
   const resendApiKey = process.env.RESEND_API_KEY;
-  if (resendApiKey) {
-    const resend = new Resend(resendApiKey);
-    const from = process.env.SMTP_FROM || 'HRMS Pro <onboarding@resend.dev>';
-    const { data, error } = await resend.emails.send({
-      from,
-      to,
-      subject,
-      html,
-      text,
-      reply_to: replyTo,
-    });
+  let resendError: unknown;
 
-    if (error) {
-      throw new Error(error.message || 'Failed to send email via Resend');
+  if (resendApiKey) {
+    try {
+      const resend = new Resend(resendApiKey);
+      const from = process.env.SMTP_FROM || 'HRMS Pro <onboarding@resend.dev>';
+      const { data, error } = await resend.emails.send({
+        from,
+        to,
+        subject,
+        html,
+        text,
+        reply_to: replyTo,
+      });
+
+      if (error) {
+        throw new Error(error.message || 'Failed to send email via Resend');
+      }
+      return data;
+    } catch (error) {
+      resendError = error;
     }
-    return data;
   }
 
-  const transporter = getMailTransporter();
-  const defaultFrom = process.env.SMTP_FROM || process.env.SMTP_USER || sender;
+  try {
+    const transporter = getMailTransporter();
+    const defaultFrom = process.env.SMTP_FROM || process.env.SMTP_USER || sender;
 
-  return transporter.sendMail({
-    from: defaultFrom,
-    to,
-    subject,
-    text,
-    html,
-    replyTo,
-  });
+    return await transporter.sendMail({
+      from: defaultFrom,
+      to,
+      subject,
+      text,
+      html,
+      replyTo,
+    });
+  } catch (smtpError) {
+    if (resendError instanceof Error) {
+      throw new Error(`${resendError.message}; SMTP fallback failed`);
+    }
+    throw smtpError;
+  }
 }
 
