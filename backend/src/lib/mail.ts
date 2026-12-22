@@ -1,5 +1,7 @@
 // backend/src/lib/mail.ts
 import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
+
 export function getMailTransporter() {
   const host = process.env.SMTP_HOST || 'smtp-relay.brevo.com';
   const port = Number(process.env.SMTP_PORT) || 587;
@@ -54,6 +56,25 @@ export async function sendEmail({
   replyTo?: string;
   sender?: string;
 }) {
+  const resendApiKey = process.env.RESEND_API_KEY;
+  if (resendApiKey) {
+    const resend = new Resend(resendApiKey);
+    const from = process.env.SMTP_FROM || 'HRMS Pro <onboarding@resend.dev>';
+    const { data, error } = await resend.emails.send({
+      from,
+      to,
+      subject,
+      html,
+      text,
+      reply_to: replyTo,
+    });
+
+    if (error) {
+      throw new Error(error.message || 'Failed to send email via Resend');
+    }
+    return data;
+  }
+
   const transporter = getMailTransporter();
   const defaultFrom = process.env.SMTP_FROM || process.env.SMTP_USER || sender;
 

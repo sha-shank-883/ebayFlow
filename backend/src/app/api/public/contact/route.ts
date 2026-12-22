@@ -66,7 +66,10 @@ async function handler(request: Request) {
     const safeSubject = escapeHtml(String(subject || ''));
     const safeMessage = escapeHtml(String(message));
 
-    const recipient = process.env.CONTACT_RECEIVER_EMAIL || process.env.SMTP_USER;
+    const recipient =
+      process.env.CONTACT_RECEIVER_EMAIL ||
+      process.env.SMTP_USER ||
+      "info@hrmspro.online";
 
     if (!recipient) {
       return NextResponse.json(

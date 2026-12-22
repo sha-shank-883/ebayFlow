@@ -47,7 +47,9 @@ async function handler(request: Request) {
 
   const { name, email, company, message } = parsed.data;
   const recipient =
-    process.env.CONTACT_RECEIVER_EMAIL || process.env.SMTP_USER;
+    process.env.CONTACT_RECEIVER_EMAIL ||
+    process.env.SMTP_USER ||
+    "info@hrmspro.online";
 
   if (!recipient) {
     return NextResponse.json(
