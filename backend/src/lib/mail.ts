@@ -129,15 +129,40 @@ export async function sendEmail({
   try {
     const transporter = getMailTransporter();
     const defaultFrom = process.env.SMTP_FROM || process.env.SMTP_USER || sender;
-
-    return await transporter.sendMail({
+    const mailOptions = {
       from: defaultFrom,
       to,
       subject,
       text,
       html,
       replyTo,
-    });
+    };
+
+    try {
+      return await transporter.sendMail(mailOptions);
+    } catch (smtpError) {
+      if (
+        process.env.SMTP_HOST?.includes('brevo') &&
+        Number(process.env.SMTP_PORT || 587) !== 465
+      ) {
+        const alternateTransporter = nodemailer.createTransport({
+          host: process.env.SMTP_HOST,
+          port: 465,
+          secure: true,
+          auth: {
+            user: process.env.SMTP_USER || '',
+            pass: process.env.SMTP_PASS || '',
+          },
+          requireTLS: true,
+          tls: { rejectUnauthorized: true },
+          connectionTimeout: 15000,
+          greetingTimeout: 15000,
+          socketTimeout: 20000,
+        });
+        return await alternateTransporter.sendMail(mailOptions);
+      }
+      throw smtpError;
+    }
   } catch (smtpError) {
     if (resendError instanceof Error) {
       throw new Error(`${resendError.message}; SMTP fallback failed`);
