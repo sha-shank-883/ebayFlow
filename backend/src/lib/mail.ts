@@ -56,10 +56,7 @@ export async function sendEmail({
   replyTo?: string;
   sender?: string;
 }) {
-  const brevoApiKey =
-    process.env.BREVO_API_KEY ||
-    (process.env.SMTP_HOST?.includes('brevo') ? process.env.SMTP_PASS : '') ||
-    '';
+  const brevoApiKey = process.env.BREVO_API_KEY || '';
 
   if (brevoApiKey) {
     const senderAddress =
